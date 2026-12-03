@@ -2,111 +2,94 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>SMART-7</title>
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#05301f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="SMART-7">
-<title>SMART-7</title>
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
-:root { color-scheme: dark; --forest:#05301f; --forest2:#074028; --green:#147d3e; --lime:#5bcc00; }
-* { box-sizing:border-box; }
-html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:var(--forest); }
-body { min-height:100vh; min-height:100dvh; }
-iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:transparent; }
+body, html {
+  margin:0; padding:0; height:100%; overflow:hidden;
+  background-color:#05301f;
+}
+iframe { width:100%; height:100%; border:none; display:block; background:#05301f; }
+
+/* Kembali ke desain pemuatan sederhana seperti versi awal */
 #custom-loader {
-  position:fixed; inset:0; z-index:9999; overflow:hidden;
+  position:fixed; inset:0; z-index:9999;
+  background-color:#05301f;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
-  background:
-    radial-gradient(ellipse at 50% 38%, rgba(20,125,62,.42) 0%, rgba(7,64,40,.28) 27%, transparent 62%),
-    linear-gradient(155deg, #063923 0%, #052f20 52%, #032719 100%);
-  opacity:1; visibility:visible;
-  transition:opacity .55s ease, visibility .55s ease;
+  transition:opacity .6s ease;
 }
-#custom-loader::before, #custom-loader::after {
-  content:""; position:absolute; border-radius:50%; pointer-events:none;
-  border:1px solid rgba(125,220,91,.09);
+#custom-loader img {
+  width:100px; height:100px; object-fit:contain;
+  animation:pulse 1.5s infinite;
 }
-#custom-loader::before { width:min(86vw,420px); aspect-ratio:1; }
-#custom-loader::after { width:min(70vw,340px); aspect-ratio:1; border-color:rgba(125,220,91,.06); }
-.loader-content { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; }
-.logo-halo {
-  width:132px; height:132px; display:grid; place-items:center; border-radius:38px;
-  background:linear-gradient(145deg, rgba(20,125,62,.32), rgba(3,39,25,.22));
-  border:1px solid rgba(157,236,119,.16);
-  box-shadow:0 18px 55px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
-  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  animation:float 3.2s ease-in-out infinite;
+#custom-loader p {
+  margin-top:16px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:14px; color:#b9f28a; font-weight:700; letter-spacing:.5px;
 }
-.logo-halo img { width:86px; height:86px; object-fit:contain; filter:drop-shadow(0 7px 12px rgba(0,0,0,.22)); }
-.brand { margin-top:28px; color:#f1ffe9; font:750 19px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif; letter-spacing:2.8px; }
-.tagline { margin-top:8px; color:rgba(224,255,214,.68); font:500 12px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif; letter-spacing:.35px; }
-.loading-track { width:82px; height:3px; margin-top:27px; border-radius:9px; overflow:hidden; background:rgba(210,255,190,.16); }
-.loading-track span { display:block; width:42%; height:100%; border-radius:9px; background:linear-gradient(90deg,#5bcc00,#b4ff65); animation:load 1.35s ease-in-out infinite; }
+@keyframes pulse {
+  0% { transform:scale(.95); opacity:.8; }
+  50% { transform:scale(1.05); opacity:1; }
+  100% { transform:scale(.95); opacity:.8; }
+}
+
+/* Tombol refresh tetap mengikuti desain awal */
 #btn-refresh {
-  position:fixed; right:20px; bottom:calc(22px + env(safe-area-inset-bottom));
-  width:50px; height:50px; border:1px solid rgba(190,255,176,.22);
-  border-radius:18px; display:flex; align-items:center; justify-content:center;
-  color:#efffe8; background:linear-gradient(145deg,rgba(20,125,62,.96),rgba(6,75,43,.96));
-  box-shadow:0 8px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.12);
-  z-index:9998; cursor:pointer; -webkit-tap-highlight-color:transparent;
-  transition:transform .18s ease, filter .18s ease;
+  position:fixed; bottom:70px; right:20px;
+  width:52px; height:52px; background-color:#147D3E;
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.3); z-index:9998;
+  cursor:pointer; transition:transform .2s ease, background-color .2s ease;
 }
-#btn-refresh:active { transform:scale(.92); filter:brightness(1.15); }
-#btn-refresh svg { width:23px; height:23px; fill:currentColor; }
-.spin-icon { animation:spin .65s linear infinite; }
-@keyframes spin { to { transform:rotate(360deg); } }
-@keyframes float { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-5px) scale(1.025); } }
-@keyframes load { 0% { transform:translateX(-110%); } 100% { transform:translateX(250%); } }
-@media (max-width:380px) {
-  .logo-halo { width:116px; height:116px; border-radius:34px; }
-  .logo-halo img { width:76px; height:76px; }
-  .brand { margin-top:24px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { animation:none !important; transition:none !important; }
-}
+#btn-refresh:active { transform:scale(.9); background-color:#0f612f; }
+#btn-refresh svg { width:26px; height:26px; fill:white; }
+.spin-icon { animation:spin .6s linear infinite; }
+@keyframes spin { 100% { transform:rotate(360deg); } }
 </style>
 </head>
 <body>
-<div id="custom-loader" role="status" aria-live="polite">
-  <div class="loader-content">
-    <div class="logo-halo"><img src="assets/icon-192.png" alt="Logo SMART-7"></div>
-    <div class="brand">SMART-7</div>
-    <div class="tagline">Membangun karakter, setiap hari</div>
-    <div class="loading-track"><span></span></div>
-  </div>
+<div id="custom-loader">
+  <img src="./logo-loading.png" alt="Logo SMART-7">
+  <p>Memuat SMART-7...</p>
 </div>
-<button id="btn-refresh" onclick="refreshApp()" aria-label="Muat ulang aplikasi" title="Muat ulang aplikasi">
-  <svg id="refresh-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-</button>
+
+<div id="btn-refresh" onclick="refreshApp()" aria-label="Muat Ulang Aplikasi">
+  <svg id="refresh-svg" viewBox="0 0 24 24">
+    <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+  </svg>
+</div>
+
 <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbx1oNKW7wg7xHpsZq7MUmstiZvUUombRZBmxypa9WqigRZClRKOtMSAdyJwROsvwsko/exec" allowfullscreen allow="web-share; clipboard-write"></iframe>
+
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}
-function showLoader() {
-  const loader = document.getElementById('custom-loader');
-  loader.style.display = 'flex';
-  requestAnimationFrame(() => { loader.style.opacity = '1'; loader.style.visibility = 'visible'; });
-}
-function hideLoader() {
-  const loader = document.getElementById('custom-loader');
-  loader.style.opacity = '0'; loader.style.visibility = 'hidden';
-  setTimeout(() => { loader.style.display = 'none'; }, 560);
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.error('Service worker:', err));
+  });
 }
 function refreshApp() {
+  const loader = document.getElementById('custom-loader');
+  const frame = document.getElementById('appFrame');
   const icon = document.getElementById('refresh-svg');
-  icon.classList.add('spin-icon'); showLoader();
-  document.getElementById('appFrame').src = document.getElementById('appFrame').src;
+  icon.classList.add('spin-icon');
+  loader.style.display = 'flex';
+  setTimeout(() => loader.style.opacity = '1', 10);
+  frame.src = frame.src;
 }
-document.getElementById('appFrame').addEventListener('load', () => {
-  hideLoader();
-  document.getElementById('refresh-svg').classList.remove('spin-icon');
-});
+document.getElementById('appFrame').onload = function() {
+  const loader = document.getElementById('custom-loader');
+  const icon = document.getElementById('refresh-svg');
+  loader.style.opacity = '0';
+  setTimeout(() => {
+    loader.style.display = 'none';
+    icon.classList.remove('spin-icon');
+  }, 600);
+};
 </script>
 </body>
 </html>
