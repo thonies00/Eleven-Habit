@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SMART-7">
   <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./logo.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./app-icon.png">
   <style>
     html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#05301f; }
     #appFrame { width:100%; height:100%; border:0; display:block; background:#fff; }
@@ -20,8 +20,6 @@
     }
     #custom-loader img {
       width:100px; height:100px; object-fit:contain;
-      /* logo.png is the black-background home-screen icon; screen blend removes black on loader. */
-      mix-blend-mode:screen;
       animation:pulse 1.5s ease-in-out infinite;
     }
     #custom-loader p { margin:16px 0 0; color:#fff; font:700 14px 'Segoe UI',sans-serif; letter-spacing:.5px; }
