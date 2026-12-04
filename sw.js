@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart7-central-logo-v13-preload';
+const CACHE_NAME = 'beesmart-central-logo-v14-preload';
 const APP_SHELL = ['./', './index.html', './manifest.json', './logo.png', './app-icon.png'];
 
 self.addEventListener('install', event => {

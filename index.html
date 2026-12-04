@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SMART-7</title>
+  <title>BeeSmart</title>
   <meta name="theme-color" content="#05301f">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="SMART-7">
+  <meta name="apple-mobile-web-app-title" content="BeeSmart">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="512x512" href="./app-icon.png">
   <!-- Siapkan koneksi Google Apps Script sedini mungkin. -->
@@ -45,11 +45,11 @@
   </style>
 </head>
 <body>
-  <iframe id="appFrame" title="Aplikasi SMART-7" src="https://script.google.com/macros/s/AKfycbx1oNKW7wg7xHpsZq7MUmstiZvUUombRZBmxypa9WqigRZClRKOtMSAdyJwROsvwsko/exec" allowfullscreen allow="web-share; clipboard-write" loading="eager" fetchpriority="high"></iframe>
+  <iframe id="appFrame" title="Aplikasi BeeSmart" src="https://script.google.com/macros/s/AKfycbx1oNKW7wg7xHpsZq7MUmstiZvUUombRZBmxypa9WqigRZClRKOtMSAdyJwROsvwsko/exec" allowfullscreen allow="web-share; clipboard-write" loading="eager" fetchpriority="high"></iframe>
 
   <div id="custom-loader" role="status" aria-live="polite">
-    <img src="./logo.png" alt="Logo SMART-7">
-    <p id="loader-text">Memuat SMART-7...</p>
+    <img src="./logo.png" alt="Logo BeeSmart">
+    <p id="loader-text">Memuat BeeSmart...</p>
     <div id="loader-error">Aplikasi belum merespons. Periksa koneksi internet, lalu coba muat ulang.</div>
     <button id="retry-load" type="button" onclick="refreshApp()">Coba lagi</button>
   </div>
@@ -94,7 +94,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' })
           .then(reg => reg.update())
-          .catch(err => console.warn('SMART-7 service worker:', err));
+          .catch(err => console.warn('BeeSmart service worker:', err));
       });
     }
   </script>

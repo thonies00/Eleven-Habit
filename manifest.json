@@ -1,6 +1,6 @@
 {
-  "name": "SMART-7 Sinergitas Karakter",
-  "short_name": "SMART-7",
+  "name": "BeeSmart",
+  "short_name": "BeeSmart",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
