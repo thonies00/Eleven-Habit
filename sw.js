@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart7-central-logo-v11';
+const CACHE_NAME = 'smart7-central-logo-v12';
 const APP_SHELL = ['./', './index.html', './manifest.json', './logo.png', './app-icon.png'];
 
 self.addEventListener('install', event => {
